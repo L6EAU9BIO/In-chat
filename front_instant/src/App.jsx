@@ -15,6 +15,15 @@ function App() {
     body: JSON.stringify({ pseudo, message }),
   });
   }
+
+  async function receive_message() {
+    await fetch("http://localhost:3000/messages", {
+    method: "GET", 
+    headers: {
+        "Content-Type": "application/json",
+    }
+    });  
+  }
  
   return (
     <>
@@ -23,7 +32,7 @@ function App() {
             <h2>★ Messagerie instantanée locale ★</h2>
       </header>
     
-      <p class="message_acceuil">
+      <p className="message_acceuil">
         Notre messagerie est encore en état de test
         
       </p>
@@ -34,8 +43,8 @@ function App() {
         <input onChange={e => setPseudo(e.target.value)} type="text" className="user"></input>
 
 
-      <label onChange={e => setMessage(e.target.value)} htmlFor="" className="message" >Message</label>  
-        <input type="text" className="message"></input>
+      <label  htmlFor="" className="message" >Message</label>  
+        <input onChange={e => setMessage(e.target.value)} type="text" className="message"></input>
       
       <button onClick={send_message}>ENVOYER</button>
       
